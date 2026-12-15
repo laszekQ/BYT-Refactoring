@@ -3,6 +3,7 @@ package ex5;
 
 import java.io.PrintStream;
 
+// replace with interface (dependency inversion)
 // separating the output stream from the logic to allow for better testing (if we would want to write to file, for ex.)
 
 public class CsvWriter {
