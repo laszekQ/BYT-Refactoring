@@ -9,44 +9,38 @@ public class Configuration {
 
 	public int departure;
 
+	/*
+	Extract Method
+	the logic for extracting every property value is repeated multiple times, which makes the method look bigger and
+	harder to read through, when it's possible to move the extraction logic to a separate method.
+
+	also, the exceptions string should be a combined string, because right now we are supposed to duplicate the same
+	message for every new parameter.
+
+	it is also possible to extract the extractParameter calls into a separate method if load method will do
+	anything else in the future
+	 */
 	public void load(Properties props) throws ConfigurationException {
-		String valueString;
-		int value;
+		interval = extractParameter(props, "interval");
+		duration = extractParameter(props, "duration");
+		departure = extractParameter(props, "departure");
+	}
 
-		valueString = props.getProperty("interval");
-		if (valueString == null) {
-			throw new ConfigurationException("monitor interval");
-		}
-		value = Integer.parseInt(valueString);
-		if (value <= 0) {
-			throw new ConfigurationException("monitor interval > 0");
-		}
-		interval = value;
+	private int extractParameter(Properties prop, String propertyName) throws ConfigurationException
+	{
+		String valueString = prop.getProperty(propertyName);
 
-		valueString = props.getProperty("duration");
 		if (valueString == null) {
-			throw new ConfigurationException("duration");
+			throw new ConfigurationException(propertyName + " offset");
 		}
-		value = Integer.parseInt(valueString);
+		int value = Integer.parseInt(valueString);
 		if (value <= 0) {
-			throw new ConfigurationException("duration > 0");
+			throw new ConfigurationException(propertyName + " > 0");
 		}
-		if ((value % interval) != 0) {
-			throw new ConfigurationException("duration % interval");
-		}
-		duration = value;
 
-		valueString = props.getProperty("departure");
-		if (valueString == null) {
-			throw new ConfigurationException("departure offset");
+		if (interval != 0 && (value % interval) != 0) {
+			throw new ConfigurationException(propertyName + " % interval");
 		}
-		value = Integer.parseInt(valueString);
-		if (value <= 0) {
-			throw new ConfigurationException("departure > 0");
-		}
-		if ((value % interval) != 0) {
-			throw new ConfigurationException("departure % interval");
-		}
-		departure = value;
+		return value;
 	}
 }
