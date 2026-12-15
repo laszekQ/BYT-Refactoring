@@ -11,6 +11,8 @@ each enum type will implement an apply() method where the logic will be performe
 switch-case structure with 1 line.
 one could argue that this will break potential expression parsing when passing them as a string, but in this case
 we can use a map to map strings to enums.
+
+The rewrite required to adjust the test calls.
 */
 
 public class Expression {
