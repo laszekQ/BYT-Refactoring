@@ -39,7 +39,7 @@ public class ExpressionTest {
 	public void testComplexExpression() {
 		// 1+2-3*4/5
 		Expression e = new Expression(Operation.SUBTRACT, new Expression(Operation.ADD,
-				new Expression(1), new Expression(2)), new Expression(Operation.SUBTRACT,
+				new Expression(1), new Expression(2)), new Expression(Operation.DIVIDE,
 				new Expression(Operation.MULTIPLY, new Expression(3), new Expression(4)),
 				new Expression(5)));
 		assertEquals(e.evaluate(), 1);
