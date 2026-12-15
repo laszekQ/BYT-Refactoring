@@ -1,7 +1,20 @@
 package ex5;
 
+
+import java.io.PrintStream;
+
+// separating the output stream from the logic to allow for better testing (if we would want to write to file, for ex.)
+
 public class CsvWriter {
-	public CsvWriter() {
+	private final PrintStream out;
+
+	public CsvWriter(PrintStream out) {
+		this.out = out;
+	}
+
+	public CsvWriter()
+	{
+		this(System.out);
 	}
 
 	public void write(String[][] lines) {
@@ -11,15 +24,15 @@ public class CsvWriter {
 
 	private void writeLine(String[] fields) {
 		if (fields.length == 0)
-			System.out.println();
+			out.println();
 		else {
 			writeField(fields[0]);
 
 			for (int i = 1; i < fields.length; i++) {
-				System.out.print(",");
+				out.print(",");
 				writeField(fields[i]);
 			}
-			System.out.println();
+			out.println();
 		}
 	}
 
@@ -27,18 +40,18 @@ public class CsvWriter {
 		if (field.indexOf(',') != -1 || field.indexOf('\"') != -1)
 			writeQuoted(field);
 		else
-			System.out.print(field);
+			out.print(field);
 	}
 
 	private void writeQuoted(String field) {
-		System.out.print('\"');
+		out.print('\"');
 		for (int i = 0; i < field.length(); i++) {
 			char c = field.charAt(i);
 			if (c == '\"')
-				System.out.print("\"\"");
+				out.print("\"\"");
 			else
-				System.out.print(c);
+				out.print(c);
 		}
-		System.out.print('\"');
+		out.print('\"');
 	}
 }
