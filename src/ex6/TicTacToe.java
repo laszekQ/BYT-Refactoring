@@ -33,32 +33,44 @@ public class TicTacToe {
 		return new TicTacToe(board.toString(), i, player);
 	}
 
+	/*
+	* here we Extract to Methods again for code readability and easier debugging
+	* */
 	public char winner() {
-		// check for horizontal winner
-		for (int i = 0; i < 9; i += 3) {
-			if (board.charAt(i) != '-'
-					&& board.charAt(i + 1) == board.charAt(i)
-					&& board.charAt(i + 2) == board.charAt(i))
-				return board.charAt(i);
-		}
+		char win = '-';
+		win = checkHorizontal() > win ? checkHorizontal() : win;
+		win = checkVertical() > win ? checkVertical() : win;
+		win = checkDiagonal() > win ? checkDiagonal() : win;
+		return win;
+	}
 
-		// check for vertical winner
-		for (int i = 0; i < 3; ++i) {
-			if (board.charAt(i) != '-'
-					&& board.charAt(i + 3) == board.charAt(i)
-					&& board.charAt(i + 6) == board.charAt(i))
-				return board.charAt(i);
-		}
-
-		// check for diagonal winner
-		if (board.charAt(0) != '-' && board.charAt(4) == board.charAt(0)
-				&& board.charAt(8) == board.charAt(0))
+	private char checkDiagonal()
+	{
+		if (checkLine(0, 4, 8))
 			return board.charAt(0);
-		if (board.charAt(2) != '-' && board.charAt(4) == board.charAt(2)
-				&& board.charAt(6) == board.charAt(2))
+		if (checkLine(2, 4, 6))
 			return board.charAt(2);
-
-		// no winner yet
 		return '-';
+	}
+
+	private char checkVertical()
+	{
+		for (int i = 0; i < 3; ++i)
+			if (checkLine(i, i + 3, i + 6))
+				return board.charAt(i);
+		return '-';
+	}
+
+	private char checkHorizontal()
+	{
+		for (int i = 0; i < 9; i += 3)
+			if (checkLine(i, i + 1, i + 2))
+				return board.charAt(i);
+		return '-';
+	}
+
+	private boolean checkLine(int x, int y, int z)
+	{
+		return board.charAt(x) != '-' && board.charAt(x) == board.charAt(y) && board.charAt(y) == board.charAt(z);
 	}
 }
